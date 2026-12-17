@@ -1,0 +1,26 @@
+[
+ {
+  "id": "INC-1041",
+  "report": "INC-1041 on 2026-07-14. Service: checkout-api. Symptoms: 502s, p99 latency 7s, 'remaining connection slots are reserved'. Root cause: Postgres connection pool exhausted after autoscaling to 40 pods. Action: Restarting pods. Result: FAILED; errors returned within 4 minutes."
+ },
+ {
+  "id": "INC-1042",
+  "report": "INC-1042 on 2026-07-14. Service: checkout-api. Symptoms: same connection slot errors after restart. Root cause: 40 pods x 20 connections exceeded max_connections=500. Action: Routed traffic through PgBouncer and capped pool size at 8 per pod. Result: WORKED; recovered in 6 minutes. Owner: Priya Nair."
+ },
+ {
+  "id": "INC-1077",
+  "report": "INC-1077 on 2026-08-30. Service: search-service. Symptoms: OOMKilled loop, memory climbing steadily. Root cause: Unbounded in-process cache added in release 4.12. Action: Rolled back to release 4.11. Result: WORKED."
+ },
+ {
+  "id": "INC-1103",
+  "report": "INC-1103 on 2026-09-22. Service: payments-worker. Symptoms: queue backlog 200k, consumer lag rising. Root cause: Poison message retried forever. Action: Scaling consumers. Result: FAILED; moving the message to a dead-letter queue WORKED."
+ },
+ {
+  "id": "INC-1150",
+  "report": "INC-1150 on 2026-10-19. Service: api-gateway. Symptoms: TLS handshake errors for all clients. Root cause: Expired certificate; renewal job had silently failed. Action: Manually renewed certificate and added expiry alert at 14 days. Result: WORKED."
+ },
+ {
+  "id": "INC-1188",
+  "report": "INC-1188 on 2026-11-27. Service: checkout-api. Symptoms: latency spike during sale, Redis timeouts. Root cause: Hot key on coupon lookup. Action: Added 30s local cache for coupon key. Result: WORKED. Owner: Arjun Rao."
+ }
+]
